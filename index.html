@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>춘천 가족여행 2박 3일 · 2025.05.24–26</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --teal-50: #E1F5EE;
+      --teal-100: #9FE1CB;
+      --teal-400: #1D9E75;
+      --teal-600: #0F6E56;
+      --teal-800: #085041;
+      --blue-50: #E6F1FB;
+      --blue-100: #B5D4F4;
+      --blue-400: #378ADD;
+      --blue-600: #185FA5;
+      --blue-800: #0C447C;
+      --amber-50: #FAEEDA;
+      --amber-100: #FAC775;
+      --amber-400: #EF9F27;
+      --amber-600: #BA7517;
+      --amber-800: #633806;
+      --coral-50: #FAECE7;
+      --coral-100: #F5C4B3;
+      --coral-800: #712B13;
+      --gray-50: #F1EFE8;
+      --gray-100: #D3D1C7;
+      --gray-400: #888780;
+      --gray-600: #5F5E5A;
+      --gray-800: #444441;
+      --green-50: #EAF3DE;
+      --green-100: #C0DD97;
+      --green-400: #639922;
+      --green-800: #27500A;
+      --pink-50: #FBEAF0;
+      --pink-100: #F4C0D1;
+      --pink-400: #D4537E;
+      --pink-800: #72243E;
+    }
+
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background: #f5f7f4;
+      color: #1a1a1a;
+      min-height: 100vh;
+      padding: 24px 16px 48px;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, var(--teal-50) 0%, var(--blue-50) 50%, var(--amber-50) 100%);
+      border-radius: 20px;
+      padding: 32px 32px 28px;
+      margin-bottom: 20px;
+      border: 1px solid #d4ede3;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 160px; height: 160px;
+      background: radial-gradient(circle, rgba(29,158,117,0.12) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -20px; left: -20px;
+      width: 100px; height: 100px;
+      background: radial-gradient(circle, rgba(55,138,221,0.10) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .hero-emoji { font-size: 28px; margin-bottom: 8px; display: block; }
+    .hero-title {
+      font-size: 26px;
+      font-weight: 700;
+      color: #0a3d2b;
+      margin-bottom: 4px;
+      line-height: 1.3;
+    }
+    .hero-sub {
+      font-size: 14px;
+      color: var(--teal-600);
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 11px;
+      border-radius: 20px;
+    }
+    .badge i { font-size: 13px; }
+    .badge-teal { background: var(--teal-100); color: var(--teal-800); }
+    .badge-blue { background: var(--blue-100); color: var(--blue-800); }
+    .badge-amber { background: var(--amber-100); color: var(--amber-800); }
+    .badge-coral { background: var(--coral-100); color: var(--coral-800); }
+
+    /* TABS */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 13px 8px;
+      border-radius: 14px;
+      border: 1.5px solid #d4d9d5;
+      background: #fff;
+      cursor: pointer;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 500;
+      color: #666;
+      font-family: 'Noto Sans KR', sans-serif;
+      transition: all 0.2s ease;
+      line-height: 1.4;
+    }
+    .tab-btn:hover {
+      border-color: var(--teal-400);
+      color: var(--teal-600);
+      background: var(--teal-50);
+    }
+    .tab-btn.active {
+      background: var(--teal-400);
+      color: #fff;
+      border-color: var(--teal-400);
+    }
+    .tab-date { font-size: 11px; font-weight: 400; margin-top: 2px; opacity: 0.85; }
+
+    /* DAY PANELS */
+    .day-panel { display: none; }
+    .day-panel.active { display: block; }
+
+    /* TIMELINE */
+    .timeline { position: relative; padding-left: 34px; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 11px; top: 10px; bottom: 10px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--teal-400), var(--blue-400), var(--amber-400));
+      border-radius: 2px;
+    }
+
+    .event-card {
+      position: relative;
+      margin-bottom: 14px;
+      background: #fff;
+      border: 1px solid #e8ede9;
+      border-radius: 16px;
+      padding: 16px 18px 14px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .event-card:hover {
+      border-color: #b8d9c8;
+      box-shadow: 0 2px 12px rgba(29,158,117,0.08);
+    }
+
+    .event-dot {
+      position: absolute;
+      left: -30px;
+      top: 16px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .dot-teal { background: var(--teal-400); }
+    .dot-blue { background: var(--blue-400); }
+    .dot-amber { background: var(--amber-400); }
+    .dot-gray { background: var(--gray-400); }
+
+    .event-time {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--teal-400);
+      margin-bottom: 3px;
+      letter-spacing: 0.3px;
+    }
+    .event-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: #111;
+      margin-bottom: 6px;
+    }
+    .event-type {
+      font-size: 11px;
+      padding: 2px 9px;
+      border-radius: 10px;
+      font-weight: 500;
+      display: inline-block;
+      margin-bottom: 10px;
+    }
+    .type-attraction { background: var(--teal-50); color: var(--teal-800); }
+    .type-food { background: var(--amber-50); color: var(--amber-800); }
+    .type-rest { background: var(--gray-50); color: var(--gray-800); }
+    .type-theme { background: var(--blue-50); color: var(--blue-800); }
+    .type-nature { background: var(--green-50); color: var(--green-800); }
+
+    .event-desc {
+      font-size: 13px;
+      color: #555;
+      line-height: 1.7;
+      margin-bottom: 12px;
+    }
+
+    .event-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      color: #666;
+      background: #f5f7f4;
+      padding: 3px 9px;
+      border-radius: 8px;
+      border: 1px solid #e4e8e4;
+    }
+    .meta-pill i { font-size: 12px; }
+
+    .age-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+    }
+    .age-chip {
+      font-size: 10px;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 8px;
+    }
+    .age-label { font-size: 10px; color: #888; margin-right: 2px; }
+    .age-great { background: var(--teal-100); color: var(--teal-800); }
+    .age-good { background: var(--green-100); color: var(--green-800); }
+    .age-ok { background: var(--amber-100); color: var(--amber-800); }
+
+    .rain-alert {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-top: 10px;
+      background: var(--blue-50);
+      border-radius: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--blue-100);
+    }
+    .rain-alert i { color: var(--blue-400); font-size: 15px; flex-shrink: 0; margin-top: 1px; }
+    .rain-alert-text { font-size: 12px; color: var(--blue-600); line-height: 1.6; }
+    .rain-alert-text strong { color: var(--blue-800); }
+
+    .lego-card { border: 2px solid var(--teal-400); }
+    .lego-banner {
+      background: var(--teal-400);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 7px;
+      display: inline-block;
+      margin-bottom: 10px;
+    }
+
+    .section-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 6px 0 14px;
+    }
+    .section-divider-line { flex: 1; height: 1px; background: #e0e5e1; }
+    .section-divider-text {
+      font-size: 11px;
+      color: #999;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .tip-box {
+      background: #f9faf8;
+      border-radius: 10px;
+      padding: 10px 13px;
+      margin-top: 10px;
+      border: 1px solid #e4e8e4;
+    }
+    .tip-box p { font-size: 12px; color: #666; line-height: 1.7; }
+    .tip-box p i { font-size: 13px; vertical-align: -2px; margin-right: 4px; color: var(--amber-400); }
+
+    .day-tip {
+      background: #fffbf0;
+      border: 1px solid var(--amber-100);
+      border-radius: 12px;
+      padding: 12px 15px;
+      margin-bottom: 16px;
+      font-size: 13px;
+      color: var(--amber-800);
+      line-height: 1.6;
+    }
+    .day-tip i { vertical-align: -2px; margin-right: 5px; color: var(--amber-400); }
+
+    /* FOOTER */
+    .footer-card {
+      margin-top: 28px;
+      background: var(--teal-50);
+      border: 1px solid var(--teal-100);
+      border-radius: 16px;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .footer-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--teal-400);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .footer-icon i { font-size: 24px; color: #fff; }
+    .footer-info h3 { font-size: 15px; font-weight: 700; color: var(--teal-800); margin-bottom: 3px; }
+    .footer-info p { font-size: 12px; color: var(--teal-600); line-height: 1.6; }
+
+    .made-with {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 12px;
+      color: #aaa;
+    }
+
+    @media (max-width: 480px) {
+      body { padding: 16px 12px 40px; }
+      .hero { padding: 24px 20px 20px; }
+      .hero-title { font-size: 22px; }
+      .tab-btn { font-size: 12px; padding: 11px 6px; }
+      .timeline { padding-left: 28px; }
+      .event-card { padding: 14px 14px 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- HERO -->
+    <div class="hero">
+      <span class="hero-emoji">🌿</span>
+      <div class="hero-title">춘천 가족여행 2박 3일</div>
+      <div class="hero-sub">2026년 5월 24일(일) — 5월 26일(화)</div>
+      <div class="hero-badges">
+        <span class="badge badge-teal"><i class="ti ti-users"></i> 성인 4 · 어린이 4</span>
+        <span class="badge badge-blue"><i class="ti ti-building"></i> 숙소: 춘천 밍글</span>
+        <span class="badge badge-amber"><i class="ti ti-map-pin"></i> 강원도 춘천</span>
+        <span class="badge badge-coral"><i class="ti ti-baby-carriage"></i> 1세 영아 동반</span>
+      </div>
+    </div>
+
+    <!-- TABS -->
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab(0)">
+        DAY 1<div class="tab-date">5월 24일 일</div>
+      </button>
+      <button class="tab-btn" onclick="switchTab(1)">
+        DAY 2<div class="tab-date">5월 25일 월</div>
+      </button>
+      <button class="tab-btn" onclick="switchTab(2)">
+        DAY 3<div class="tab-date">5월 26일 화</div>
+      </button>
+    </div>
+
+    <!-- DAY 1 -->
+    <div class="day-panel active" id="day0">
+      <div class="day-tip">
+        <i class="ti ti-map-pin"></i> <strong>홍제동 출발!</strong> 서대문구 홍제동 교회에서 점심 식사 후 춘천으로 출발합니다.
+      </div>
+      <div class="timeline">
+
+        <div class="section-divider">
+          <div class="section-divider-line"></div>
+          <div class="section-divider-text">출발 전 점심 · 서울 홍제동</div>
+          <div class="section-divider-line"></div>
+        </div>
+
+        <div class="event-card">
+          <div class="event-dot dot-amber">1</div>
+          <div class="event-time">11:30 — 13:00</div>
+          <div class="event-name">미담한상 (홍제동 한정식)</div>
+          <span class="event-type type-food">출발 전 점심 · 한식</span>
+          <p class="event-desc">홍제동 인근 평점 4.9점의 한정식 맛집. 꼴뚜기·양념게장·보리굴비 등 정갈한 밥상으로 구성. 실내가 넓고 쾌적해 아이 동반 가족 모임에 적합. 교회에서 도보 가능 거리. 출발 전 든든하게 먹고 춘천으로!</p>
+          <div class="event-meta">
+            <span class="meta-pill"><i class="ti ti-clock"></i> 약 1.5시간</span>
+            <span class="meta-pill"><i class="ti ti-walk"></i> 홍제동 교회 근처</span>
+            <span class="meta-pill"><i class="ti ti-parking"></i> 1시간 30분 무료주차</span>
+          </div>
+          <div class="age-row">
+            <span class="age-label">연령 적합도</span>
+            <span class="age-chip age-great">8세 ★★★</span>
+            <span class="age-chip age-great">7세 ★★★</span>
+            <span class="age-chip age-good">4세 ★★☆</span>
+            <span class="age-chip age-good">1세 ★★☆</span>
+          </div>
+        </div>
+
+        <div class="section-divider">
+          <div class="section-divider-line"></div>
+          <div class="section-divider-text">춘천으로 출발 · 홍제동→춘천 약 80분</div>
+          <div class="section-divider-line"></div>
+        </div>
+
+        <div class="event-card">
+          <div class="event-dot dot-gray">2</div>
+          <div class="event-time">13:00 — 15:00</div>
+          <div class="event-name">춘천 이동 · 숙소 짐 맡기기</div>
+          <span class="event-type type-rest">이동 / 도착</span>
+          <p class="event-desc">홍제동 출발 후 춘천 밍글 도착. 짐 맡기고 체크인 전 주변 탐색. 영아는 차 안에서 낮잠 타임 활용 가능. 도착 후 숙소 바로 옆 카페에서 잠깐 휴식 추천.</p>
+          <div class="event-meta">
+            <span class="meta-pill"><i class="ti ti-clock"></i> 약 2시간 (이동 포함)</span>
+            <span class="meta-pill"><i class="ti ti-car"></i> 홍제동→춘천 약 80분</span>
+          </div>
+          <div class="tip-box">
+            <p><i class="ti ti-coffee"></i> <strong>숙소 옆 카페 추천 · Dancing Caffeine</strong> — 춘천 밍글 바로 옆 베이커리 카페. 의암호 뷰가 펼쳐지고 야외 공간도 있어 도착 직후 아이들 잠깐 뛰어놀기 좋음. 넓은 내부에 빵·음료 다양. 평일 낮엔 한산한 편.</p>
+            <p style="margin-top:6px"><i class="ti ti-confetti"></i> <strong>숙소에서 차로 3분 · 플레이정글</strong> — 카페 들른 후 시간 여유 있으면 바로 옆 실내 키즈파크 플레이정글도 고려해보세요. 숙소에서 차로 단 3분!</p>
+          </div>
+        </div>
+
+        <div class="event-card">
+          <div class="event-dot dot-gray">3</div>
+          <div class="event-time">15:00 — 16:00</div>
+          <div class="event-name">숙소 체크인 · 짐 정리 &amp; 휴식</div>
+          <span class="event-type type-rest">체크인 / 휴식</span>
+          <p class="event-desc">공식 체크인 후 짐 풀기. 긴 이동으로 지친 영아·아이들 잠시 쉬게 하고, 보호자도 교대로 휴식.</p>
+          <div class="event-meta">
+            <span class="meta-pill"><i class="ti ti-moon"></i> 체크인 후 휴식</span>
+            <span class="meta-pill"><i class="ti ti-home"></i> 숙소 내</span>
+          </div>
+        </div>
+
+        <div class="event-card">
+          <div class="event-dot dot-teal">4</div>
+          <div class="event-time">16:00 — 17:30</div>
+          <div class="event-name">소양강 스카이워크 &amp; 산책</div>
+          <span class="event-type type-nature">자연 · 산책</span>
+          <p class="event-desc">소양강 유리 바닥 스카이워크에서 강 조망. 입장료 2,000원(주변 이용권으로 환급). 산책로 넓고 유모차 이동 가능. 저녁 전 가볍게 걷기 딱 좋음. 화요일 휴관 없음.</p>
+          <div class="event-meta">
+            <span class="meta-pill"><i class="ti ti-clock"></i> 약 1.5시간</span>
+            <span class="meta-pill"><i class="ti ti-car"></i> 숙소에서 차량 약 15분</span>
+            <span class="meta-pill"><i class="ti ti-coin"></i> 인당 2,000원</span>
+            <span class="meta-pill"><i class="ti ti-baby-carriage"></i> 유모차 가능</span>
+          </div>
+          <div class="age-row">
+            <span class="age-label">연령 적합도</span>
+            <span class="age-chip age-great">8세 ★★★</span>
+            <span class="age-chip age-great">7세 ★★★</span>
+            <span class="age-chip age-good">4세 ★★☆</span>
+            <span class="age-chip age-good">1세 ★★☆</span>
+          </div>
+          <div class="rain-alert">
+            <i class="ti ti-umbrella"></i>
+            <div class="rain-alert-text"><strong>비 올 때 대안 :</strong> 플레이정글 (숙소에서 차로 3분, 실내 키즈파크). 또는 춘천 애니메이션박물관 (차량 25분). 1~8세 모두 가능.</div>
+          </div>
+        </div>
+
+        <div class="section-divider">
+          <div class="section-divider-line"></div>
+          <div class="section-divider-text">저녁</div>
+          <div class="section-divider-line"></div>
+        </div>
+
+        <div class="event-card">
+          <div class="event-dot dot-amber">5</div>
+          <div class="event-time">18:00 — 19:30</div>
+          <div class="event-name">쿠우쿠우 강원춘천점 (저녁 뷔페)</div>
+          <span class="event-type type-food">맛집 · 저녁 뷔페</span>
+          <p class="event-desc">아이들이 좋아하는 메뉴가 가득한 뷔페. 초밥·고기·샐러드·디저트·아이스크림까지 다양해 편식하는 아이도 걱정 없음. 매운 음식 걱정 없이 온 가족이 즐길 수 있음. 어린이 놀이방 있어 식사 전후 아이들 케어 편리.</p>
+          <div class="event-meta">
+            <span class="meta-pill"><i class="ti ti-clock"></i> 약 1.5시간</span>
+            <span class="meta-pill"><i class="ti ti-car"></i> 차량 약 10분</span>
+            <span class="meta-pill"><i class="ti ti-coin"></i> 성인 약 2.5만원 / 소인 약 1.5만원</span>
+            <span class="meta-pill"><i class="ti ti-armchair"></i> 유아의자 보유</span>
+          </div>
+          <div class="age-row">
+            <span class="age-label">연령 적합도</span>
+            <span class="age-chip age-great">8세 ★★★</span>
+            <span class="age-chip age-great">7세 ★★★</span>
+            <span class="age-chip age-great">4세 ★★★</span>
+            <span class="age-chip age-good">1세 ★★☆</span>
+          </div>
+        </div>
+
+        <div class="event-card">
+          <div class="event-dot dot-gray">6</div>
+          <div class="event-time">20:00 이후</div>
+          <div class="event-name">숙소 복귀 · 취침 준비</div>
+          <span class="event-type type-rest">휴식</span>
+          <p class="event-desc">첫날 이동 피로 회복을 위해 일찍 귀숙. 내일 레고랜드를 위해 체력 비축!</p>
+          <div class="event-meta">
+            <span class="meta-pill"><i class="ti ti-moon"></i> 조기 취침 권장</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- DAY 2 -->
+    <div class="day-panel" id="day1">
+      <div class="day-tip">
+        <i class="ti ti-star"></i> <strong>레고랜드 DAY!</strong> 오전 일찍 입장해 붐비기 전에 인기 어트랙션 먼저 공략하세요. 성수기 주말 입장권은 사전 예매 필수!
+      </div>
+      <div class="timeline">
+
+        <div class="event-card lego-card">
+          <span class="lego-banner">★ 메인 일정</span>
+          <div class="event-dot dot-blue">1</div>
+          <div class="event-time">10:00 — 17:00</div>
+          <div class="event-name">레고랜드 코리아 리조트</div>
+          <span class="event-type type-theme">테마파크</span>
+          <p class="event-desc">국내 유일 레고랜드! 춘천 의암호 위 섬에 자리. 4세~8세 아이들이 특히 열광하는 어트랙션 가득. 1세 영아는 유모차로 함께 관람. 수유실·기저귀 교환대 완비. 평일 오전 오픈 직후 방문으로 대기줄 최소화.</p>
+          <div class="event-meta">
+            <span class="meta-pill"><i class="ti ti-clock"></i> 약 7시간</span>
+            <span class="meta-pill"><i class="ti ti-car"></i> 숙소에서 차량 10분</span>
+            <span class="meta-pill"><i class="ti ti-coin"></i> 성인 ~6.2만원 / 소인 ~5.2만원</span>
+            <span class="meta-pill"><i class="ti ti-baby-carriage"></i> 유모차 대여 가능</span>
+          </div>
+          <div class="age-row">
+            <span class="age-label">연령 적합도</span>
+            <span class="age-chip age-great">8세 ★★★</span>
+            <span class="age-chip age-great">7세 ★★★</span>
+            <span class="age-chip age-great">4세 ★★★</span>
+            <span class="age-chip age-good">1세 ★★☆</span>
+          </div>
+          <div class="tip-box">
+            <p><i class="ti ti-bulb"></i> 공식 앱으로 사전 예약 필수. 내부 식사는 비싸므로 간식 지참 가능 여부 확인. 구내 수유실 위치 앱에서 사전 파악 권장.</p>
+          </div>
+          <div class="rain-alert">
+            <i class="ti ti-umbrella"></i>
+            <div class="rain-alert-text"><strong>비 올 때 :</strong> 레고랜드 실내 구역(레고시티, 브릭 빌딩 등) 중심 운영. 우비 구입 or 지참 필수. 야외 어트랙션 일부 운휴 가능.</div>
+          </div>
+        </div>
+
+        <div class="section-divider">
+          <div class="section-divider-line"></div>
+          <div class="section-divider-text">파크 내 그늘벤치·수유실에서 낮잠 활용</div>
+          <div class="section-divider-line"></div>
+        </div>
+
+        <div class="event-card">
+          <div class="event-dot dot-amber">2</div>
+          <div class="event-time">17:30 — 19:00</div>
+          <div class="event-name">봄내예찬 (한정식)</div>
+          <span class="event-type type-food">맛집 · 저녁 한식</span>
+          <p class="event-desc">레고랜드 퇴장 후 춘천 시내 방향으로 이동해 저녁 식사. 봄내예찬은 반찬 가짓수가 많고 국물 요리가 포함된 한정식으로 아이들이 골고루 먹기 좋음. 주차 공간 여유 있고 깔끔한 분위기.</p>
+          <div class="event-meta">
+            <span class="meta-pill"><i class="ti ti-clock"></i> 약 1.5시간</span>
+            <span class="meta-pill"><i class="ti ti-car"></i> 차량 이동 중</span>
+            <span class="meta-pill"><i class="ti ti-coin"></i> 1인 약 9,000~12,000원</span>
+          </div>
+        </div>
+
+        <div class="event-card">
+          <div class="event-dot dot-gray">3</div>
+          <div class="event-time">19:30 이후</div>
+          <div class="event-name">숙소 복귀 · 목욕 &amp; 취침</div>
+          <span class="event-type type-rest">휴식</span>
+          <p class="event-desc">레고랜드 하루 풀코스 후라 아이들 체력 방전. 일찍 귀숙해 목욕 후 충분히 취침.</p>
+          <div class="event-meta">
+            <span class="meta-pill"><i class="ti ti-moon"></i> 조기 취침 권장</span>
+          </div>
+          <div class="tip-box">
+            <p><i class="ti ti-coffee"></i> <strong>여유 있으면 들릴 카페 · Riverain</strong> — 레고랜드 입구 맞은편, 의암호 뷰 대형 카페. 배드민턴·공놀이 도구 무료 대여, 넓은 야외공간. 레고랜드 퇴장 후 아이들 에너지가 남았다면 저녁 전 들르기 좋음.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- DAY 3 -->
+    <div class="day-panel" id="day2">
+      <div class="day-tip">
+        <i class="ti ti-clock"></i> 마지막 날입니다. 체크아웃 후 가볍게 즐길 수 있는 일정으로 구성. 귀가 시간은 여유 있게 잡으세요!
+      </div>
+      <div class="timeline">
+
+        <div class="event-card">
+          <div class="event-dot dot-gray">1</div>
+          <div class="event-time">09:00 — 10:30</div>
+          <div class="event-name">아침 식사 · 체크아웃</div>
+          <span class="event-type type-rest">숙소</span>
+          <p class="event-desc">숙소 조식 또는 근처 카페에서 아침. 느긋하게 짐 정리 후 체크아웃. 짐은 차에 실어두고 가볍게 마지막 일정 출발.</p>
+          <div class="event-meta">
+            <span class="meta-pill"><i class="ti ti-clock"></i> 약 1.5시간</span>
+            <span class="meta-pill"><i class="ti ti-home"></i> 체크아웃</span>
+          </div>
+          <div class="tip-box">
+            <p><i class="ti ti-coffee"></i> <strong>아침 카페 추천 · Dancing Caffeine</strong> — 숙소 바로 옆 베이커리 카페. 빵과 커피로 가볍게 아침 해결. 의암호 분수 뷰가 좋아 아이들 기분 좋게 하루 시작 가능.</p>
+          </div>
+        </div>
+
+        <div class="event-card">
+          <div class="event-dot dot-blue">2</div>
+          <div class="event-time">10:30 — 12:30</div>
+          <div class="event-name">국립춘천박물관</div>
+          <span class="event-type type-attraction">체험 · 박물관</span>
+          <p class="event-desc">숙소에서 차로 단 4분! 강원 지역 문화유산을 체험형으로 즐길 수 있는 국립박물관. 입장 무료라 부담 없이 들를 수 있음. 넓은 야외 정원도 있어 아이들이 뛰어놀기 좋고, 유모차 이동도 편리. 체크아웃 후 짐을 차에 싣고 가볍게 방문하기 딱 좋은 위치.</p>
+          <div class="event-meta">
+            <span class="meta-pill"><i class="ti ti-clock"></i> 약 1.5~2시간</span>
+            <span class="meta-pill"><i class="ti ti-car"></i> 숙소에서 차량 약 4분</span>
+            <span class="meta-pill"><i class="ti ti-coin"></i> 입장 무료</span>
+            <span class="meta-pill"><i class="ti ti-baby-carriage"></i> 유모차 가능</span>
+          </div>
+          <div class="age-row">
+            <span class="age-label">연령 적합도</span>
+            <span class="age-chip age-great">8세 ★★★</span>
+            <span class="age-chip age-great">7세 ★★★</span>
+            <span class="age-chip age-good">4세 ★★☆</span>
+            <span class="age-chip age-good">1세 ★★☆</span>
+          </div>
+          <div class="rain-alert">
+            <i class="ti ti-umbrella"></i>
+            <div class="rain-alert-text"><strong>비 올 때 :</strong> 실내 전시 위주로 충분히 즐길 수 있어요. 무료 주차에 실내도 넓어 우천 시 오히려 추천!</div>
+          </div>
+        </div>
+
+        <div class="section-divider">
+          <div class="section-divider-line"></div>
+          <div class="section-divider-text">마지막 점심</div>
+          <div class="section-divider-line"></div>
+        </div>
+
+        <div class="event-card">
+          <div class="event-dot dot-amber">3</div>
+          <div class="event-time">12:30 — 13:30</div>
+          <div class="event-name">장가네더덕밥 (한식)</div>
+          <span class="event-type type-food">맛집 · 점심 한식</span>
+          <p class="event-desc">박물관 인근의 춘천 대표 한식 맛집. 더덕구이·한정식 세트로 구성되며 반찬이 테이블 위를 가득 채우는 푸짐한 상차림. 어른도 아이도 만족하는 깔끔한 마무리 식사. 이후 여유롭게 귀가.</p>
+          <div class="event-meta">
+            <span class="meta-pill"><i class="ti ti-clock"></i> 약 1시간</span>
+            <span class="meta-pill"><i class="ti ti-car"></i> 이후 귀가</span>
+            <span class="meta-pill"><i class="ti ti-coin"></i> 1인 약 13,000원</span>
+          </div>
+          <div class="age-row">
+            <span class="age-label">연령 적합도</span>
+            <span class="age-chip age-great">8세 ★★★</span>
+            <span class="age-chip age-great">7세 ★★★</span>
+            <span class="age-chip age-good">4세 ★★☆</span>
+            <span class="age-chip age-good">1세 ★★☆</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer-card">
+      <div class="footer-icon">
+        <i class="ti ti-building"></i>
+      </div>
+      <div class="footer-info">
+        <h3>숙소 · 춘천 밍글</h3>
+        <p>체크인 5월 24일(일) · 체크아웃 5월 26일(화) · 2박<br>강원 춘천시 별말길47번길 3-1 3층 301호 · 가족실<br>🍼 아기의자·목욕의자 완비 &nbsp;|&nbsp; 🧺 세탁기·제빙기 보유 &nbsp;|&nbsp; 🎲 각종 보드게임<br>📍 국립춘천박물관 차로 4분 · 플레이정글 차로 3분 · 레고랜드 차로 15분</p>
+      </div>
+    </div>
+
+    <div class="made-with">🌿 춘천 가족여행 2026 · 즐거운 여행 되세요!</div>
+
+  </div>
+
+  <script>
+    function switchTab(idx) {
+      document.querySelectorAll('.tab-btn').forEach((b, i) => {
+        b.classList.toggle('active', i === idx);
+      });
+      document.querySelectorAll('.day-panel').forEach((p, i) => {
+        p.classList.toggle('active', i === idx);
+      });
+    }
+  </script>
+</body>
+</html>
